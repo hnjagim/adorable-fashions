@@ -15,6 +15,7 @@ nav a{margin-left:20px;text-decoration:none;color:#222;font-weight:bold}
 .hero h1{font-size:42px;line-height:1.2}.hero p{margin:15px auto;max-width:650px;font-size:17px}
 .btn{display:inline-block;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;border:none;cursor:pointer}
 .btn-white{background:#fff;color:#ff1493}.btn-black{background:#000;color:#fff}
+.btn-green{background:#1b9e4b;color:#fff;width:100%}
 .section{padding:50px 5%;text-align:center}
 .section h2{color:#7b2ff7;font-size:32px;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:30px}
@@ -28,7 +29,7 @@ nav a{margin-left:20px;text-decoration:none;color:#222;font-weight:bold}
 .box{background:#fff;padding:20px;border-radius:15px;width:280px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
 footer{background:#111;color:#fff;text-align:center;padding:30px 20px}
 footer a{color:#25D366;text-decoration:none;font-weight:bold}
-.cart-panel{position:fixed;top:0;right:-100%;width:360px;max-width:90%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);z-index:100;padding:20px;transition:.3s;overflow-y:auto}
+.cart-panel{position:fixed;top:0;right:-100%;width:380px;max-width:92%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);z-index:100;padding:20px;transition:.3s;overflow-y:auto}
 .cart-panel.open{right:0}
 .cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
 .cart-item button{background:#ff1493;color:#fff;border:none;padding:5px 10px;border-radius:10px;cursor:pointer}
@@ -36,6 +37,8 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 .overlay.show{display:block}
 .mpesa-box{background:#e8f5e9;padding:15px;border-radius:12px;text-align:left;margin:10px 0}
 .mpesa-box h3{color:#1b5e20}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
+.pay-steps{background:#fff3cd;padding:12px;border-radius:10px;font-size:14px;line-height:1.6;margin:10px 0}
 @media(max-width:600px){nav{display:none}.hero h1{font-size:32px}}
 </style>
 </head>
@@ -58,7 +61,7 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 
 <div class="section" id="shop">
 <h2>New Arrivals - Shoes & Bags</h2>
-<p>Add to cart, then checkout on WhatsApp. We will send you photos and confirm the final price. We deliver around Thika & Nairobi.</p>
+<p>Add to cart, then pay with M-Pesa. We will send you photos and confirm delivery. We deliver around Thika & Nairobi.</p>
 <div class="grid">
 
 <div class="card">
@@ -91,7 +94,7 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <div class="box"><h3>👜 Lady Bags</h3><p>Classic handbags. KSh 300 - 750.</p></div>
 <div class="box"><h3>👞 Loafers & Flats</h3><p>Loafers & flat doll shoes. KSh 250 - 500.</p></div>
 <div class="box"><h3>🩴 Sandals & Slides</h3><p>Light sandals & slides. KSh 250 - 500.</p></div>
-<div class="box"><h3>💚 Pay with M-Pesa</h3><p>Pay easily with M-Pesa after we confirm your order on WhatsApp.</p></div>
+<div class="box"><h3>💚 Pay with M-Pesa</h3><p>Pay to Till 623398. Add to cart, pay, send code on WhatsApp.</p></div>
 <div class="box"><h3>🚚 Delivery</h3><p>We deliver around Thika & Nairobi. Order on WhatsApp.</p></div>
 </div>
 </div>
@@ -99,14 +102,15 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <div class="section" id="visit">
 <h2>Visit Us</h2>
 <p><strong>Main Shop: Thika Town</strong></p>
-<p style="margin-top:10px">Mon - Sat: 8:00 AM - 7:00 PM<br>Sun: 10:00 AM - 5:00 PM</p>
+<p style="margin-top:10px">Mon - Sat: 8:00 AM - 7:00 PM<br>Sun: Closed</p>
+<p style="margin-top:10px;color:#666;font-size:14px">We do not operate on Sundays. Please order on WhatsApp and we will reply on Monday.</p>
 <a class="btn btn-black" href="https://wa.me/254711850597?text=Hi%20Adorable%20Fashions!%20Where%20is%20your%20shop%20in%20Thika%20Town?">Ask For Directions on WhatsApp</a>
 </div>
 
 <footer id="contact">
 <h3>Adorable Fashions</h3>
 <p>CEO: Virginia Henry | Main Shop: Thika Town</p>
-<p style="margin:10px 0">Tap Order on 【entity-WhatsApp¦canonical_name=WhatsApp】 to chat with us</p>
+<p style="margin:10px 0">Tap Order on WhatsApp to chat with us</p>
 <p>© 2026 Adorable Fashions. All Rights Reserved.</p>
 </footer>
 
@@ -117,19 +121,49 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <p style="font-weight:900;font-size:18px">Starting Total: KSh <span id="cartTotal">0</span></p>
 <p style="font-size:13px;color:#666;margin:10px 0">Final price will be confirmed on WhatsApp. We will send photos.</p>
 
+<!-- STEP 1: CART -->
+<div id="cartStep">
 <div class="mpesa-box">
-<h3>💚 Pay with M-Pesa</h3>
-<p style="font-size:14px;margin-top:5px">1. Checkout on 【entity-WhatsApp¦canonical_name=WhatsApp】 and we confirm your total<br>2. We send you our M-Pesa payment details on WhatsApp<br>3. Pay via M-Pesa, then send us the SMS screenshot<br>4. We arrange delivery around Thika & Nairobi</p>
-<p style="font-size:13px;color:#666;margin-top:8px">Do NOT send money before we confirm your order on WhatsApp.</p>
+<h3>💚 Pay with M-Pesa - Till 623398</h3>
+<p style="font-size:14px;margin-top:5px">1. Add to cart<br>2. Tap Pay with M-Pesa below<br>3. Enter your M-Pesa number<br>4. Pay to Till 623398, then enter your M-Pesa code<br>5. We confirm and arrange delivery</p>
 </div>
-
-<button class="btn btn-black" style="width:100%" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+<button class="btn btn-green" onclick="showMpesa()">💚 Pay with M-Pesa - Till 623398</button>
+<button class="btn btn-black" style="width:100%" onclick="checkoutWhatsApp()">Checkout on WhatsApp Only</button>
 <button class="btn" style="width:100%;background:#eee" onclick="closeCart()">Continue Shopping</button>
 <button class="btn" style="width:100%;background:#fff;color:#ff1493" onclick="clearCart()">Clear Cart</button>
 </div>
 
+<!-- STEP 2: M-PESA PAYMENT -->
+<div id="mpesaStep" style="display:none">
+<h3>💚 Pay with M-Pesa</h3>
+<p style="font-size:14px;margin:10px 0">Total to pay: <b>KSh <span id="mpesaTotal">0</span></b> (starting price, we confirm final price)</p>
+<label>Your M-Pesa Phone Number</label>
+<input id="mpesaPhone" type="tel" placeholder="e.g. 0711 850 597 or 254711850597">
+<button class="btn btn-green" onclick="showPaySteps()">Continue to Pay</button>
+
+<div id="paySteps" style="display:none">
+<div class="pay-steps">
+<b>Pay now in your M-Pesa app:</b><br>
+1. Open M-Pesa > Lipa na M-Pesa > Buy Goods<br>
+2. Enter Till Number: <b>623398</b><br>
+3. Enter Amount: <b>KSh <span class="mpesaTotal2">0</span></b><br>
+4. Enter your M-Pesa PIN and Send<br>
+5. Copy the M-Pesa code from the SMS, e.g. QK123ABC
+</div>
+<label>Enter M-Pesa Code from SMS</label>
+<input id="mpesaCode" type="text" placeholder="e.g. QK123ABC">
+<label>Your Name (for delivery)</label>
+<input id="custName" type="text" placeholder="Your full name">
+<button class="btn btn-green" onclick="confirmMpesa()">I Have Paid - Send Order</button>
+</div>
+<button class="btn" style="width:100%;background:#eee;margin-top:10px" onclick="backToCart()">← Back to Cart</button>
+</div>
+
+</div>
+
 <script>
 let cart = [];
+let TILL_NUMBER = "623398";
 function addToCart(name, price){
   let found = cart.find(i => i.name === name);
   if(found){ found.qty++; } else { cart.push({name:name, price:price, qty:1}); }
@@ -141,6 +175,9 @@ function updateCart(){
   document.getElementById('cartCount').innerText = count;
   let total = cart.reduce((s,i)=>s+i.price*i.qty,0);
   document.getElementById('cartTotal').innerText = total;
+  document.getElementById('mpesaTotal').innerText = total;
+  let els = document.querySelectorAll('.mpesaTotal2');
+  els.forEach(e=>e.innerText = total);
   let box = document.getElementById('cartItems');
   if(cart.length===0){ box.innerHTML='<p>Your cart is empty. Add shoes or bags to order.</p>'; return; }
   box.innerHTML = cart.map((i,idx)=>`<div class="cart-item"><div><b>${i.name}</b><br>KSh ${i.price} x ${i.qty}</div><button onclick="removeItem(${idx})">Remove</button></div>`).join('');
@@ -149,6 +186,40 @@ function removeItem(idx){ cart.splice(idx,1); updateCart(); }
 function clearCart(){ cart=[]; updateCart(); }
 function openCart(){ document.getElementById('cartPanel').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
 function closeCart(){ document.getElementById('cartPanel').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+function showMpesa(){
+  if(cart.length===0){ alert('Your cart is empty. Please add an item first.'); return; }
+  document.getElementById('cartStep').style.display='none';
+  document.getElementById('mpesaStep').style.display='block';
+  updateCart();
+}
+function backToCart(){
+  document.getElementById('mpesaStep').style.display='none';
+  document.getElementById('paySteps').style.display='none';
+  document.getElementById('cartStep').style.display='block';
+}
+function showPaySteps(){
+  let phone = document.getElementById('mpesaPhone').value.trim();
+  if(phone.length < 9){ alert('Please enter your M-Pesa phone number, e.g. 0711850597'); return; }
+  document.getElementById('paySteps').style.display='block';
+}
+function confirmMpesa(){
+  let phone = document.getElementById('mpesaPhone').value.trim();
+  let code = document.getElementById('mpesaCode').value.trim();
+  let name = document.getElementById('custName').value.trim();
+  if(phone.length < 9){ alert('Please enter your M-Pesa phone number'); return; }
+  if(code.length < 5){ alert('Please enter your M-Pesa code from the SMS, e.g. QK123ABC'); return; }
+  if(name.length < 2){ alert('Please enter your name for delivery'); return; }
+  let msg = 'Hi Adorable Fashions! I have PAID via M-Pesa.\n';
+  msg += 'Name: ' + name + '\n';
+  msg += 'M-Pesa Phone: ' + phone + '\n';
+  msg += 'M-Pesa Code: ' + code + '\n';
+  msg += 'Till: ' + TILL_NUMBER + '\n';
+  msg += 'Order:\n';
+  cart.forEach(i=>{ msg += '- ' + i.name + ' x' + i.qty + ' (from KSh ' + i.price + ')\n'; });
+  let total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  msg += 'Starting Total Paid: KSh ' + total + '\nPlease confirm payment, send photos and arrange delivery.';
+  window.open('https://wa.me/254711850597?text=' + encodeURIComponent(msg), '_blank');
+}
 function checkoutWhatsApp(){
   if(cart.length===0){ alert('Your cart is empty. Please add an item first.'); return; }
   let msg = 'Hi Adorable Fashions! I want to order:\n';
