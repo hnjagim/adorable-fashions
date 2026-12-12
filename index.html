@@ -7,12 +7,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 .topbar{background:#ff1493;color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:14px}
-header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:10}
 .logo{font-size:24px;font-weight:900}.logo span:first-child{color:#ff1493}.logo span:last-child{color:#7b2ff7}
 nav a{margin-left:20px;text-decoration:none;color:#222;font-weight:bold}
+.cart-btn{background:#000;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin-left:15px}
 .hero{background:linear-gradient(120deg,#ff1493,#7b2ff7,#ff9a00);color:#fff;text-align:center;padding:70px 20px}
 .hero h1{font-size:42px;line-height:1.2}.hero p{margin:15px auto;max-width:650px;font-size:17px}
-.btn{display:inline-block;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px}
+.btn{display:inline-block;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px;border:none;cursor:pointer}
 .btn-white{background:#fff;color:#ff1493}.btn-black{background:#000;color:#fff}
 .section{padding:50px 5%;text-align:center}
 .section h2{color:#7b2ff7;font-size:32px;margin-bottom:10px}
@@ -20,12 +21,19 @@ nav a{margin-left:20px;text-decoration:none;color:#222;font-weight:bold}
 .card{border-radius:15px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:left;background:#fff}
 .card img{width:100%;height:280px;object-fit:cover}
 .card div{padding:15px}.card h3{font-size:18px}.price{color:#ff1493;font-weight:900;margin:8px 0}
-.card a{display:inline-block;background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold}
+.card button{display:inline-block;background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;margin-right:5px}
+.card a{display:inline-block;background:#eee;color:#222;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold}
 .about{background:#fdf2f8;padding:50px 5%;text-align:center}
 .about h2{color:#7b2ff7}.boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:25px}
 .box{background:#fff;padding:20px;border-radius:15px;width:280px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
 footer{background:#111;color:#fff;text-align:center;padding:30px 20px}
 footer a{color:#25D366;text-decoration:none;font-weight:bold}
+.cart-panel{position:fixed;top:0;right:-100%;width:360px;max-width:90%;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.2);z-index:100;padding:20px;transition:.3s;overflow-y:auto}
+.cart-panel.open{right:0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.cart-item button{background:#ff1493;color:#fff;border:none;padding:5px 10px;border-radius:10px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:90}
+.overlay.show{display:block}
 @media(max-width:600px){nav{display:none}.hero h1{font-size:32px}}
 </style>
 </head>
@@ -35,40 +43,40 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 
 <header>
 <div class="logo"><span>Adorable</span> <span>Fashions</span></div>
-<nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#visit">Visit Us</a><a href="#contact">Contact</a></nav>
+<div><nav style="display:inline"><a href="#shop">Shop</a><a href="#about">About</a><a href="#visit">Visit Us</a></nav><button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div>
 </header>
 
 <div class="hero">
 <h1>Step Out Adorable.<br>Carry It With Confidence.</h1>
 <p>Trendy shoes and stylish lady bags for ladies who love to stand out. Quality fashion at friendly prices in Thika Town.</p>
 <a class="btn btn-white" href="#shop">Shop New Arrivals</a>
-<a class="btn btn-black" href="https://wa.me/254711850597?text=Hi%20Adorable%20Fashions!%20I%20want%20to%20order%20shoes%20or%20a%20bag">Order on WhatsApp</a>
+<button class="btn btn-black" onclick="openCart()">View My Cart</button>
 <p style="margin-top:15px;font-size:14px">CEO: Virginia Henry | Main Shop: Thika Town</p>
 </div>
 
 <div class="section" id="shop">
 <h2>New Arrivals - Shoes & Bags</h2>
-<p>Tap Order on WhatsApp to buy. We deliver around Thika & Nairobi.</p>
+<p>Add to cart, then checkout on WhatsApp. We will send you photos and confirm the final price. We deliver around Thika & Nairobi.</p>
 <div class="grid">
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600" alt="Lady Handbag">
-<div><h3>Classic Lady Handbag</h3><p>Elegant handbags in white, black & brown. Spacious & durable for daily use.</p><div class="price">KSh 300 - 750</div><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Classic%20Lady%20Handbag">Order on WhatsApp</a></div>
+<div><h3>Classic Lady Handbag</h3><p>Elegant handbags in white, black & brown.</p><div class="price">KSh 300 - 750</div><button onclick="addToCart('Classic Lady Handbag',300)">Add to Cart</button><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Classic%20Lady%20Handbag.%20Please%20send%20me%20the%20photo%20and%20price">Order on WhatsApp</a></div>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600" alt="Loafers">
-<div><h3>Comfy Loafers</h3><p>Soft loafers / moccasins in brown & tan. Easy to wear every day.</p><div class="price">KSh 250 - 500</div><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Comfy%20Loafers">Order on WhatsApp</a></div>
+<div><h3>Comfy Loafers</h3><p>Soft loafers / moccasins in brown & tan.</p><div class="price">KSh 250 - 500</div><button onclick="addToCart('Comfy Loafers',250)">Add to Cart</button><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Comfy%20Loafers.%20Please%20send%20me%20the%20photo%20and%20price">Order on WhatsApp</a></div>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600" alt="Sandals">
-<div><h3>Comfy Sandals & Slides</h3><p>Light sandals & slides in beige & black. Perfect for Thika weather.</p><div class="price">KSh 250 - 500</div><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Comfy%20Sandals">Order on WhatsApp</a></div>
+<div><h3>Comfy Sandals & Slides</h3><p>Light sandals & slides in beige & black.</p><div class="price">KSh 250 - 500</div><button onclick="addToCart('Comfy Sandals & Slides',250)">Add to Cart</button><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Comfy%20Sandals.%20Please%20send%20me%20the%20photo%20and%20price">Order on WhatsApp</a></div>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600" alt="Flat Shoes">
-<div><h3>Flat Doll Shoes</h3><p>Neat flat shoes in beige & black. Comfortable for office, church & outings.</p><div class="price">KSh 250 - 500</div><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Flat%20Doll%20Shoes">Order on WhatsApp</a></div>
+<div><h3>Flat Doll Shoes</h3><p>Neat flat shoes in beige & black.</p><div class="price">KSh 250 - 500</div><button onclick="addToCart('Flat Doll Shoes',250)">Add to Cart</button><a href="https://wa.me/254711850597?text=Hi!%20I%20want%20the%20Flat%20Doll%20Shoes.%20Please%20send%20me%20the%20photo%20and%20price">Order on WhatsApp</a></div>
 </div>
 
 </div>
@@ -78,9 +86,9 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <h2>About Adorable Fashions</h2>
 <p style="max-width:700px;margin:15px auto">Adorable Fashions is Thika Town's home for beautiful shoes and lady bags. We pick the latest styles so you can step out adorable every day, without breaking the bank.</p>
 <div class="boxes">
-<div class="box"><h3>👜 Lady Bags</h3><p>Classic handbags in white, black & brown. KSh 300 - 750.</p></div>
-<div class="box"><h3>👞 Loafers & Flats</h3><p>Loafers, moccasins & flat doll shoes. KSh 250 - 500.</p></div>
-<div class="box"><h3>🩴 Sandals & Slides</h3><p>Light sandals & slides for everyday comfort. KSh 250 - 500.</p></div>
+<div class="box"><h3>👜 Lady Bags</h3><p>Classic handbags. KSh 300 - 750.</p></div>
+<div class="box"><h3>👞 Loafers & Flats</h3><p>Loafers & flat doll shoes. KSh 250 - 500.</p></div>
+<div class="box"><h3>🩴 Sandals & Slides</h3><p>Light sandals & slides. KSh 250 - 500.</p></div>
 <div class="box"><h3>🚚 Delivery</h3><p>We deliver around Thika & Nairobi. Order on WhatsApp.</p></div>
 </div>
 </div>
@@ -98,6 +106,48 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <p style="margin:10px 0">Tap Order on WhatsApp to chat with us</p>
 <p>© 2026 Adorable Fashions. All Rights Reserved.</p>
 </footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+<h2>🛒 Your Cart</h2>
+<div id="cartItems" style="margin:20px 0"><p>Your cart is empty. Add shoes or bags to order.</p></div>
+<p style="font-weight:900;font-size:18px">Starting Total: KSh <span id="cartTotal">0</span></p>
+<p style="font-size:13px;color:#666;margin:10px 0">Final price will be confirmed on WhatsApp. We will send photos.</p>
+<button class="btn btn-black" style="width:100%" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+<button class="btn" style="width:100%;background:#eee" onclick="closeCart()">Continue Shopping</button>
+<button class="btn" style="width:100%;background:#fff;color:#ff1493" onclick="clearCart()">Clear Cart</button>
+</div>
+
+<script>
+let cart = [];
+function addToCart(name, price){
+  let found = cart.find(i => i.name === name);
+  if(found){ found.qty++; } else { cart.push({name:name, price:price, qty:1}); }
+  updateCart();
+  openCart();
+}
+function updateCart(){
+  let count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').innerText = count;
+  let total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotal').innerText = total;
+  let box = document.getElementById('cartItems');
+  if(cart.length===0){ box.innerHTML='<p>Your cart is empty. Add shoes or bags to order.</p>'; return; }
+  box.innerHTML = cart.map((i,idx)=>`<div class="cart-item"><div><b>${i.name}</b><br>KSh ${i.price} x ${i.qty}</div><button onclick="removeItem(${idx})">Remove</button></div>`).join('');
+}
+function removeItem(idx){ cart.splice(idx,1); updateCart(); }
+function clearCart(){ cart=[]; updateCart(); }
+function openCart(){ document.getElementById('cartPanel').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeCart(){ document.getElementById('cartPanel').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+function checkoutWhatsApp(){
+  if(cart.length===0){ alert('Your cart is empty. Please add an item first.'); return; }
+  let msg = 'Hi Adorable Fashions! I want to order:\n';
+  cart.forEach(i=>{ msg += '- ' + i.name + ' x' + i.qty + ' (from KSh ' + i.price + ')\n'; });
+  let total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  msg += 'Starting Total: KSh ' + total + '\nPlease send me photos and confirm final price and delivery.';
+  window.open('https://wa.me/254711850597?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
 
 </body>
 </html>
