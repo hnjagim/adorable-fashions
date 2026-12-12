@@ -34,6 +34,8 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 .cart-item button{background:#ff1493;color:#fff;border:none;padding:5px 10px;border-radius:10px;cursor:pointer}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:90}
 .overlay.show{display:block}
+.mpesa-box{background:#e8f5e9;padding:15px;border-radius:12px;text-align:left;margin:10px 0}
+.mpesa-box h3{color:#1b5e20}
 @media(max-width:600px){nav{display:none}.hero h1{font-size:32px}}
 </style>
 </head>
@@ -89,6 +91,7 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <div class="box"><h3>👜 Lady Bags</h3><p>Classic handbags. KSh 300 - 750.</p></div>
 <div class="box"><h3>👞 Loafers & Flats</h3><p>Loafers & flat doll shoes. KSh 250 - 500.</p></div>
 <div class="box"><h3>🩴 Sandals & Slides</h3><p>Light sandals & slides. KSh 250 - 500.</p></div>
+<div class="box"><h3>💚 Pay with M-Pesa</h3><p>Pay easily with M-Pesa after we confirm your order on WhatsApp.</p></div>
 <div class="box"><h3>🚚 Delivery</h3><p>We deliver around Thika & Nairobi. Order on WhatsApp.</p></div>
 </div>
 </div>
@@ -103,7 +106,7 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <footer id="contact">
 <h3>Adorable Fashions</h3>
 <p>CEO: Virginia Henry | Main Shop: Thika Town</p>
-<p style="margin:10px 0">Tap Order on WhatsApp to chat with us</p>
+<p style="margin:10px 0">Tap Order on 【entity-WhatsApp¦canonical_name=WhatsApp】 to chat with us</p>
 <p>© 2026 Adorable Fashions. All Rights Reserved.</p>
 </footer>
 
@@ -113,6 +116,13 @@ footer a{color:#25D366;text-decoration:none;font-weight:bold}
 <div id="cartItems" style="margin:20px 0"><p>Your cart is empty. Add shoes or bags to order.</p></div>
 <p style="font-weight:900;font-size:18px">Starting Total: KSh <span id="cartTotal">0</span></p>
 <p style="font-size:13px;color:#666;margin:10px 0">Final price will be confirmed on WhatsApp. We will send photos.</p>
+
+<div class="mpesa-box">
+<h3>💚 Pay with M-Pesa</h3>
+<p style="font-size:14px;margin-top:5px">1. Checkout on 【entity-WhatsApp¦canonical_name=WhatsApp】 and we confirm your total<br>2. We send you our M-Pesa payment details on WhatsApp<br>3. Pay via M-Pesa, then send us the SMS screenshot<br>4. We arrange delivery around Thika & Nairobi</p>
+<p style="font-size:13px;color:#666;margin-top:8px">Do NOT send money before we confirm your order on WhatsApp.</p>
+</div>
+
 <button class="btn btn-black" style="width:100%" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
 <button class="btn" style="width:100%;background:#eee" onclick="closeCart()">Continue Shopping</button>
 <button class="btn" style="width:100%;background:#fff;color:#ff1493" onclick="clearCart()">Clear Cart</button>
@@ -144,7 +154,7 @@ function checkoutWhatsApp(){
   let msg = 'Hi Adorable Fashions! I want to order:\n';
   cart.forEach(i=>{ msg += '- ' + i.name + ' x' + i.qty + ' (from KSh ' + i.price + ')\n'; });
   let total = cart.reduce((s,i)=>s+i.price*i.qty,0);
-  msg += 'Starting Total: KSh ' + total + '\nPlease send me photos and confirm final price and delivery.';
+  msg += 'Starting Total: KSh ' + total + '\nPlease send me photos, confirm final price, and send M-Pesa payment details.';
   window.open('https://wa.me/254711850597?text=' + encodeURIComponent(msg), '_blank');
 }
 </script>
